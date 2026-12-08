@@ -1,37 +1,41 @@
 import { useEffect, useState } from "react";
 import { Container, Table, Button, Form, Alert, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { leerCarrito, cambiarCantidad, quitarDelCarrito, pagar } from "../datos/api";
+import { leerCarrito, cambiarCantidad, quitarDelCarrito } from "../datos/api";
+import { leerCarritoLocal, cambiarCantidadLocal, quitarDelCarritoLocal } from "../datos/carritoLocal";
 import { formatearPrecio } from "../datos/formato";
 import { useSesion } from "../datos/sesionContext";
 
 const vacio = { items: [], cantidadTotal: 0, total: 0 };
 
-// alCambiar recibe la cantidad total de unidades para actualizar el contador del Header
 export default function Carrito({ alCambiar }) {
   const [carrito, setCarrito] = useState(vacio);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [aviso, setAviso] = useState("");
-  const { expirarSesion } = useSesion();
+  const { usuario, expirarSesion } = useSesion();
 
   const mostrar = (datos) => {
     setCarrito(datos);
     alCambiar(datos.cantidadTotal);
   };
 
-  // Si la sesion deja de ser valida, la ruta protegida lleva sola al login al borrar la sesion
   const fallo = (e) => {
     if (e.status === 401) {
       expirarSesion();
       return;
     }
-    setAviso("");
     setError(e.message);
   };
 
+  // Con cuenta el carrito vive en el backend; sin cuenta, en este navegador
   useEffect(() => {
     let activo = true;
+    if (!usuario) {
+      setCarrito(leerCarritoLocal());
+      setCargando(false);
+      return undefined;
+    }
+    setCargando(true);
     leerCarrito()
       .then((datos) => activo && setCarrito(datos))
       .catch((e) => activo && fallo(e))
@@ -40,13 +44,16 @@ export default function Carrito({ alCambiar }) {
       activo = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [usuario]);
 
   const modificar = async (item, valor) => {
-    // La cantidad nunca baja de 1 ni supera el stock disponible
     const cantidad = Math.min(Math.max(Number(valor) || 1, 1), item.stock);
     try {
       setError("");
+      if (!usuario) {
+        mostrar(cambiarCantidadLocal(item.codigo, cantidad));
+        return;
+      }
       mostrar(await cambiarCantidad(item.codigo, cantidad));
     } catch (e) {
       fallo(e);
@@ -56,19 +63,11 @@ export default function Carrito({ alCambiar }) {
   const quitar = async (codigo) => {
     try {
       setError("");
+      if (!usuario) {
+        mostrar(quitarDelCarritoLocal(codigo));
+        return;
+      }
       mostrar(await quitarDelCarrito(codigo));
-    } catch (e) {
-      fallo(e);
-    }
-  };
-
-  const confirmarPago = async () => {
-    try {
-      setError("");
-      // El backend crea el pedido, descuenta el stock y vacia el carrito
-      await pagar();
-      mostrar(vacio);
-      setAviso("Compra realizada. Su solicitud fue enviada a los proveedores.");
     } catch (e) {
       fallo(e);
     }
@@ -88,10 +87,9 @@ export default function Carrito({ alCambiar }) {
     return (
       <Container>
         <h1 className="h3 mb-3">Carrito de compras</h1>
-        {aviso && <Alert variant="success">{aviso}</Alert>}
         {error && <Alert variant="danger">{error}</Alert>}
         <p>No hay productos en el carrito.</p>
-        <Link to="/" className="btn btn-warning">Ir al catalogo</Link>
+        <Link to="/" className="btn btn-warning">Ir al catálogo</Link>
       </Container>
     );
   }
@@ -145,7 +143,7 @@ export default function Carrito({ alCambiar }) {
 
       <div className="d-flex justify-content-between align-items-center">
         <h2 className="h5">Total: {formatearPrecio(carrito.total)}</h2>
-        <Button variant="warning" onClick={confirmarPago}>Pagar</Button>
+        <Link to="/checkout" className="btn btn-warning">Pagar</Link>
       </div>
     </Container>
   );

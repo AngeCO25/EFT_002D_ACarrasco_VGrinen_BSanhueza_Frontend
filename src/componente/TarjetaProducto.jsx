@@ -16,7 +16,7 @@ export default function TarjetaProducto({ producto, alAgregar }) {
         <p className="fw-bold">{formatearPrecio(producto.precio)}</p>
 
         <div className="mt-auto d-grid gap-2">
-          <Button variant="warning" onClick={() => alAgregar(producto.codigo)}>
+          <Button variant="warning" onClick={() => alAgregar(producto)}>
             Agregar al carrito
           </Button>
           <Link to={"/producto/" + producto.codigo} className="btn btn-outline-secondary btn-sm">

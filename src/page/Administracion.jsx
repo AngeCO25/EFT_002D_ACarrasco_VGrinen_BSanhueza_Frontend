@@ -11,7 +11,7 @@ import {
 import { formatearPrecio } from "../datos/formato";
 import { useSesion } from "../datos/sesionContext";
 
-// CRUD de productos contra el backend. Solo se llega aqui como administrador (ver RutaProtegida).
+// CRUD de productos contra el backend. Solo se llega aquí como administrador (ver RutaProtegida).
 export default function Administracion() {
   const [productos, setProductos] = useState([]);
   const [categorias, setCategorias] = useState([]);
@@ -89,8 +89,9 @@ export default function Administracion() {
 
   return (
     <Container>
-      <div className="d-flex justify-content-between align-items-center mb-3">
-        <h1 className="h3 mb-0">Administracion de productos</h1>
+      <h1 className="h3 mb-3">Administración</h1>
+
+      <div className="d-flex justify-content-end align-items-center mb-3">
         <Button variant="warning" onClick={() => setEdicion({ producto: null })}>
           Nuevo producto
         </Button>
@@ -109,9 +110,9 @@ export default function Administracion() {
         <Table responsive bordered hover>
           <thead>
             <tr>
-              <th>Codigo</th>
+              <th>Código</th>
               <th>Nombre</th>
-              <th>Categoria</th>
+              <th>Categoría</th>
               <th>Proveedor</th>
               <th>Precio</th>
               <th>Stock</th>
@@ -172,7 +173,7 @@ export default function Administracion() {
           <Modal.Title as="h2" className="h5">Eliminar producto</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Se eliminara <strong>{porEliminar?.nombre}</strong> y se quitara de los carritos que lo tengan.
+          Se eliminará <strong>{porEliminar?.nombre}</strong> y se quitará de los carritos que lo tengan.
         </Modal.Body>
         <Modal.Footer>
           <Button variant="outline-secondary" onClick={() => setPorEliminar(null)}>Cancelar</Button>

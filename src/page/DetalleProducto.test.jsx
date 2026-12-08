@@ -53,14 +53,14 @@ describe("DetalleProducto", () => {
     expect(screen.getByAltText("Cemento Portland 25 kg")).toBeInTheDocument();
   });
 
-  it("llama a alAgregar con el codigo y muestra el aviso con enlace al carrito", async () => {
+  it("llama a alAgregar con el producto completo y muestra el aviso con enlace al carrito", async () => {
     const user = userEvent.setup();
     const alAgregar = vi.fn().mockResolvedValue();
 
     montar("P001", alAgregar);
     await user.click(await screen.findByRole("button", { name: /agregar al carrito/i }));
 
-    expect(alAgregar).toHaveBeenCalledWith("P001");
+    expect(alAgregar).toHaveBeenCalledWith(cemento);
     expect(await screen.findByText("Producto agregado al carrito")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ir al carrito/i })).toHaveAttribute("href", "/carrito");
   });
@@ -75,7 +75,7 @@ describe("DetalleProducto", () => {
   it("ofrece volver al catalogo", async () => {
     montar("P001");
 
-    expect(await screen.findByRole("link", { name: /volver al catalogo/i })).toHaveAttribute("href", "/");
+    expect(await screen.findByRole("link", { name: /volver al cat[aá]logo/i })).toHaveAttribute("href", "/");
   });
 
   it("avisa cuando el producto no existe", async () => {

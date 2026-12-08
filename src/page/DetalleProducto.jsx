@@ -5,7 +5,7 @@ import { buscarProducto } from "../datos/api";
 import { formatearPrecio } from "../datos/formato";
 
 export default function DetalleProducto({ alAgregar }) {
-  // El codigo del producto viene en la URL: /producto/:codigo
+  // El código del producto viene en la URL: /producto/:codigo
   const { codigo } = useParams();
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -23,7 +23,7 @@ export default function DetalleProducto({ alAgregar }) {
       .catch((e) => {
         if (!activo) return;
         setProducto(null);
-        // 404: el codigo de la URL no corresponde a ningun producto
+        // 404: el código de la URL no corresponde a ningún producto
         setError(e.status === 404 ? "El producto solicitado no existe." : e.message);
       })
       .finally(() => activo && setCargando(false));
@@ -46,7 +46,7 @@ export default function DetalleProducto({ alAgregar }) {
     return (
       <Container>
         <Alert variant="warning">{error || "El producto solicitado no existe."}</Alert>
-        <Link to="/" className="btn btn-warning">Volver al catalogo</Link>
+        <Link to="/" className="btn btn-warning">Volver al catálogo</Link>
       </Container>
     );
   }
@@ -55,7 +55,7 @@ export default function DetalleProducto({ alAgregar }) {
 
   const agregar = async () => {
     try {
-      await alAgregar(producto.codigo);
+      await alAgregar(producto);
       setError("");
       setAviso("Producto agregado al carrito");
     } catch (e) {
@@ -71,7 +71,7 @@ export default function DetalleProducto({ alAgregar }) {
   return (
     <Container>
       <Link to="/" className="btn btn-outline-secondary btn-sm mb-3">
-        &larr; Volver al catalogo
+        &larr; Volver al catálogo
       </Link>
 
       <Row>
@@ -90,7 +90,7 @@ export default function DetalleProducto({ alAgregar }) {
           <p className="mb-1">
             Proveedor: <strong>{producto.nombreProveedor}</strong>
           </p>
-          <p className="mb-3 text-muted">Codigo: {producto.codigo}</p>
+          <p className="mb-3 text-muted">Código: {producto.codigo}</p>
 
           <p className="fs-3 fw-bold">{formatearPrecio(producto.precio)}</p>
 

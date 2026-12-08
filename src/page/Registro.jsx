@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Container, Card, Form, Row, Col, Button, Alert, ProgressBar } from "react-bootstrap";
+import { Container, Card, Form, Row, Col, Button, Alert, ProgressBar, InputGroup } from "react-bootstrap";
 import { regiones, comunasDeRegion } from "../datos/regiones";
 import {
   validarRut,
   validarNombre,
-  validarCorreo,
+  validarCorreoEmpresa,
   validarTelefono,
   validarSeleccion,
   validarDias,
@@ -16,6 +16,7 @@ import {
   PREFIJO_TELEFONO
 } from "../datos/validaciones";
 import { listarCategorias, registrarProveedor } from "../datos/api";
+import IconoOjo from "../componente/IconoOjo";
 
 const COLOR_FUERZA = { debil: "danger", media: "warning", fuerte: "success" };
 
@@ -37,7 +38,7 @@ const vacio = {
 const reglas = {
   rut: validarRut,
   nombre: validarNombre,
-  correo: validarCorreo,
+  correo: validarCorreoEmpresa,
   telefono: validarTelefono,
   categoria: validarSeleccion,
   dias: validarDias,
@@ -80,6 +81,8 @@ export default function Registro() {
   const [aviso, setAviso] = useState(null);
   const [enviando, setEnviando] = useState(false);
   const [categorias, setCategorias] = useState([]);
+  const [verClave, setVerClave] = useState(false);
+  const [verRepetirClave, setVerRepetirClave] = useState(false);
 
   // Las categorias vienen del backend (GET /api/categorias)
   useEffect(() => {
@@ -150,7 +153,7 @@ export default function Registro() {
 
       setAviso({
         tipo: "success",
-        texto: `Solicitud de ${respuesta?.usuario?.nombre ?? valores.nombre.trim()} enviada. Podra ingresar cuando el administrador apruebe su registro.`
+        texto: `Solicitud de ${respuesta?.usuario?.nombre ?? valores.nombre.trim()} enviada. Podrá ingresar cuando el administrador apruebe su registro.`
       });
       setValores(vacio);
       setTocados({});
@@ -172,8 +175,27 @@ export default function Registro() {
 
   return (
     <Container className="text-start">
+      <section
+        className="p-5 rounded-3 mb-4"
+        style={{
+          // Oscuro solo donde va el texto (izquierda); las caras del equipo y el logo
+          // de la polera quedan nitidos, sin overlay encima
+          backgroundImage:
+            "linear-gradient(to right, rgba(20, 12, 6, 0.88) 0%, rgba(20, 12, 6, 0.75) 30%, rgba(20, 12, 6, 0.25) 60%, rgba(20, 12, 6, 0) 85%), url(/img/banner-proveedores.jpg)",
+          backgroundSize: "cover",
+          // Mas arriba la foto (centrado cerca del top) para que no se corten las caras
+          backgroundPosition: "center 20%",
+          color: "#fff"
+        }}
+      >
+        <h1 className="h3 mb-2" style={{ color: "#fff" }}>Súmate como proveedor de CompraSegura</h1>
+        <p className="mb-0" style={{ maxWidth: 560, opacity: 0.92 }}>
+          Completa tus datos para crear tu cuenta de proveedor. La solicitud
+          queda pendiente hasta que el administrador la apruebe.
+        </p>
+      </section>
       <Card className="mb-4">
-        <Card.Header as="h1" className="h5">Registro de proveedor</Card.Header>
+        <Card.Header as="h2" className="h5">Registro de proveedor</Card.Header>
         <Card.Body>
           {aviso && <Alert variant={aviso.tipo}>{aviso.texto}</Alert>}
 
@@ -190,8 +212,8 @@ export default function Registro() {
                 <Form.Control type="text" maxLength={9} autoComplete="off" {...control("rut")} />
               </Campo>
 
-              <Campo id="nombre" etiqueta="Nombre o razon social" error={errorDe("nombre")}
-                pista="Letras, numeros y puntos.">
+              <Campo id="nombre" etiqueta="Nombre o razón social" error={errorDe("nombre")}
+                pista="Letras, números y puntos.">
                 <Form.Control type="text" maxLength={100} autoComplete="organization" {...control("nombre")} />
               </Campo>
 
@@ -200,30 +222,30 @@ export default function Registro() {
                 <Form.Control type="email" maxLength={100} autoComplete="email" {...control("correo")} />
               </Campo>
 
-              <Campo id="telefono" etiqueta="Telefono" error={errorDe("telefono")}
-                pista="Escriba los 9 digitos despues del +56. Ejemplo: +56 912345678">
+              <Campo id="telefono" etiqueta="Teléfono" error={errorDe("telefono")}
+                pista="Escriba los 9 dígitos después del +56. Ejemplo: +56 912345678">
                 <Form.Control type="tel" inputMode="tel" maxLength={13} autoComplete="tel-national" {...control("telefono")} />
               </Campo>
 
-              <Campo id="categoria" etiqueta="Categoria que provee" error={errorDe("categoria")}
+              <Campo id="categoria" etiqueta="Categoría que provee" error={errorDe("categoria")}
                 pista="Rubro principal de la empresa.">
                 <Form.Select {...control("categoria")}>
-                  <option value="">Seleccione una categoria</option>
+                  <option value="">Seleccione una categoría</option>
                   {categorias.map((cat) => (
                     <option key={cat.codigo} value={cat.codigo}>{cat.nombre}</option>
                   ))}
                 </Form.Select>
               </Campo>
 
-              <Campo id="dias" etiqueta="Dias de entrega" error={errorDe("dias")}
-                pista="Plazo habitual, entre 1 y 60 dias.">
+              <Campo id="dias" etiqueta="Días de entrega" error={errorDe("dias")}
+                pista="Plazo habitual, entre 1 y 60 días.">
                 <Form.Control type="number" min={1} max={60} {...control("dias")} />
               </Campo>
 
-              <Campo id="region" etiqueta="Region" error={errorDe("region")}
-                pista="Al elegir region se cargan sus comunas.">
+              <Campo id="region" etiqueta="Región" error={errorDe("region")}
+                pista="Al elegir región se cargan sus comunas.">
                 <Form.Select {...control("region")}>
-                  <option value="">Seleccione una region</option>
+                  <option value="">Seleccione una región</option>
                   {regiones.map((r) => (
                     <option key={r.nombre} value={r.nombre}>{r.nombre}</option>
                   ))}
@@ -231,7 +253,7 @@ export default function Registro() {
               </Campo>
 
               <Campo id="comuna" etiqueta="Comuna" error={errorDe("comuna")}
-                pista="Depende de la region elegida.">
+                pista="Depende de la región elegida.">
                 <Form.Select {...control("comuna")}>
                   <option value="">Seleccione una comuna</option>
                   {comunas.map((c) => (
@@ -240,30 +262,52 @@ export default function Registro() {
                 </Form.Select>
               </Campo>
 
-              <Campo id="direccion" etiqueta="Direccion" error={errorDe("direccion")}
-                pista="Calle y numero." columnas={12}>
+              <Campo id="direccion" etiqueta="Dirección" error={errorDe("direccion")}
+                columnas={12}>
                 <Form.Control type="text" maxLength={300} autoComplete="street-address" {...control("direccion")} />
               </Campo>
 
-              <Campo id="clave" etiqueta="Contrasena" error={errorDe("clave")}
-                pista="Entre 8 y 10 caracteres, con mayuscula, minuscula y numero.">
-                <Form.Control type="password" maxLength={10} autoComplete="new-password" {...control("clave")} />
+              <Campo id="clave" etiqueta="Contraseña" error={errorDe("clave")}
+                pista="Entre 8 y 10 caracteres, con mayúscula, minúscula y número.">
+                <InputGroup hasValidation>
+                  <Form.Control type={verClave ? "text" : "password"} maxLength={10} autoComplete="new-password" {...control("clave")} />
+                  <Button
+                    variant="outline-secondary"
+                    type="button"
+                    onClick={() => setVerClave((previo) => !previo)}
+                    aria-label={verClave ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  >
+                    <IconoOjo visible={verClave} />
+                  </Button>
+                  <Form.Control.Feedback type="invalid">{errorDe("clave")}</Form.Control.Feedback>
+                </InputGroup>
                 {fuerza.nivel && (
                   <div className="mt-2">
                     <ProgressBar
                       now={fuerza.porcentaje}
                       variant={COLOR_FUERZA[fuerza.nivel]}
                       style={{ height: 6 }}
-                      aria-label="Fuerza de la contrasena"
+                      aria-label="Fuerza de la contraseña"
                     />
                     <small>{fuerza.texto}</small>
                   </div>
                 )}
               </Campo>
 
-              <Campo id="repetirClave" etiqueta="Repetir contrasena" error={errorDe("repetirClave")}
+              <Campo id="repetirClave" etiqueta="Repetir contraseña" error={errorDe("repetirClave")}
                 pista="Debe ser igual a la anterior.">
-                <Form.Control type="password" maxLength={10} autoComplete="new-password" {...control("repetirClave")} />
+                <InputGroup hasValidation>
+                  <Form.Control type={verRepetirClave ? "text" : "password"} maxLength={10} autoComplete="new-password" {...control("repetirClave")} />
+                  <Button
+                    variant="outline-secondary"
+                    type="button"
+                    onClick={() => setVerRepetirClave((previo) => !previo)}
+                    aria-label={verRepetirClave ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  >
+                    <IconoOjo visible={verRepetirClave} />
+                  </Button>
+                  <Form.Control.Feedback type="invalid">{errorDe("repetirClave")}</Form.Control.Feedback>
+                </InputGroup>
               </Campo>
             </Row>
 

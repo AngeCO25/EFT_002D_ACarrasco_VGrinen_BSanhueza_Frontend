@@ -1,3 +1,67 @@
+:root {
+  --rojo: #99070F;
+  --rojo-activo: #7A050C;
+  --lima: #B0BA18;
+  --fondo: #F2F2F3;
+  --superficie: #FFFFFF;
+  --borde: #E0E0E2;
+  --tinta: #131312;
+  --tinta-media: #5C5C60;
+  --tinta-tenue: #86868A;
+  --madera: #82461A;
+  --madera-suave: #F7EFE7;
+}
+
 body {
-  text-align: center;
+  background-color: var(--fondo);
+  color: var(--tinta);
+}
+
+h1, h2, h3 {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.btn-warning {
+  background-color: var(--rojo) !important;
+  border-color: var(--rojo) !important;
+  color: #fff !important;
+}
+.btn-warning:hover,
+.btn-warning:focus {
+  background-color: var(--rojo-activo) !important;
+  border-color: var(--rojo-activo) !important;
+  color: #fff !important;
+}
+
+.btn-outline-secondary {
+  color: var(--tinta-media);
+  border-color: var(--borde);
+}
+.btn-outline-secondary:hover {
+  background-color: var(--fondo);
+  color: var(--tinta);
+  border-color: var(--borde);
+}
+
+.navbar-cs {
+  background-color: var(--rojo) !important;
+}
+
+.navbar-cs .navbar-brand {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.form-select:focus,
+.form-control:focus {
+  border-color: var(--rojo);
+  box-shadow: 0 0 0 0.25rem rgba(153, 7, 15, 0.25);
 }

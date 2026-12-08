@@ -94,7 +94,7 @@ describe("Catalogo", () => {
     const botones = await screen.findAllByRole("button", { name: /agregar al carrito/i });
     await user.click(botones[0]);
 
-    expect(alAgregar).toHaveBeenCalledWith("P001");
+    expect(alAgregar).toHaveBeenCalledWith(todos[0]);
     expect(await screen.findByText("Producto agregado al carrito")).toBeInTheDocument();
   });
 

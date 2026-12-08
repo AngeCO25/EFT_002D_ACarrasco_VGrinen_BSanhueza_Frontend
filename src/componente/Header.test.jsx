@@ -21,23 +21,23 @@ describe("Header", () => {
   it("sin sesion ofrece iniciar sesion y registrarse, y no muestra Administracion", () => {
     montar(null);
 
-    expect(enlace(/iniciar sesion/i)).toHaveAttribute("href", "/login");
+    expect(enlace(/iniciar sesi[oó]n/i)).toHaveAttribute("href", "/login");
     expect(enlace(/registro/i)).toBeInTheDocument();
-    expect(enlace(/administracion/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /cerrar sesion/i })).not.toBeInTheDocument();
+    expect(enlace(/administraci[oó]n/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /cerrar sesi[oó]n/i })).not.toBeInTheDocument();
   });
 
   it("el administrador ve el menu de Administracion", () => {
     montar({ correo: "admin@comprasegura.cl", nombre: "Administrador", rol: "admin" });
 
-    expect(enlace(/administracion/i)).toHaveAttribute("href", "/administracion");
+    expect(enlace(/administraci[oó]n/i)).toHaveAttribute("href", "/administracion");
     expect(screen.getByText("Administrador")).toBeInTheDocument();
   });
 
   it.each(["proveedor", "analista", "cliente"])("el perfil %s no ve Administracion", (rol) => {
     montar({ correo: "x@y.cl", rol });
 
-    expect(enlace(/administracion/i)).not.toBeInTheDocument();
+    expect(enlace(/administraci[oó]n/i)).not.toBeInTheDocument();
   });
 
   it("muestra la cantidad de unidades del carrito", () => {
@@ -51,7 +51,7 @@ describe("Header", () => {
     const cerrar = vi.fn();
 
     montar({ correo: "x@y.cl", rol: "proveedor" }, cerrar);
-    await user.click(screen.getByRole("button", { name: /cerrar sesion/i }));
+    await user.click(screen.getByRole("button", { name: /cerrar sesi[oó]n/i }));
 
     expect(cerrar).toHaveBeenCalledTimes(1);
   });
