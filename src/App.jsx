@@ -1,4 +1,5 @@
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./componente/Header";
@@ -17,7 +18,6 @@ function Aplicacion() {
   const { usuario, expirarSesion } = useSesion();
   const [total, setTotal] = useState(0);
 
-  // El contador del Header sale de la cantidadTotal del carrito del backend (solo con sesion)
   useEffect(() => {
     if (!usuario) {
       setTotal(0);
@@ -32,7 +32,6 @@ function Aplicacion() {
     };
   }, [usuario]);
 
-  // Las paginas atrapan el error: con status 401 llevan al login
   const agregar = useCallback(
     async (codigo) => {
       if (!usuario) {
