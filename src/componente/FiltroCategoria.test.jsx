@@ -30,7 +30,7 @@ describe("FiltroCategoria", () => {
     const alCambiar = vi.fn();
 
     render(<FiltroCategoria valor="" alCambiar={alCambiar} categorias={categorias} />);
-    await user.selectOptions(screen.getByLabelText(/filtrar por categoria/i), "CAT002");
+    await user.selectOptions(screen.getByLabelText(/filtrar por categor[ií]a/i), "CAT002");
 
     expect(alCambiar).toHaveBeenCalledWith("CAT002");
   });

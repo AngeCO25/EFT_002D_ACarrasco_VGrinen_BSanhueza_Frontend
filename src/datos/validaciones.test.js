@@ -2,7 +2,10 @@ import { describe, it, expect } from "vitest";
 import {
   validarRut,
   validarNombre,
+  validarNombrePersona,
+  validarApellidos,
   validarCorreo,
+  validarCorreoEmpresa,
   validarTelefono,
   validarSeleccion,
   validarDias,
@@ -24,11 +27,11 @@ describe("validarRut", () => {
     expect(validarRut("")).not.toBe("");
     expect(validarRut("76.123.456-0")).toMatch(/sin puntos/i);
     expect(validarRut("12345")).toMatch(/entre 7 y 9/i);
-    expect(validarRut("76123A560")).toMatch(/solo numeros/i);
+    expect(validarRut("76123A560")).toMatch(/solo números/i);
   });
 
   it("rechaza un digito verificador incorrecto", () => {
-    expect(validarRut("761234561")).toMatch(/no es valido/i);
+    expect(validarRut("761234561")).toMatch(/no es válido/i);
   });
 });
 
@@ -41,29 +44,78 @@ describe("validarNombre", () => {
     expect(validarNombre("")).not.toBe("");
     expect(validarNombre("A")).toMatch(/al menos 2/i);
     expect(validarNombre("a".repeat(101))).toMatch(/100/);
-    expect(validarNombre("Empresa #1")).toMatch(/simbolos/i);
+    expect(validarNombre("Empresa #1")).toMatch(/símbolos/i);
   });
 });
 
 describe("validarCorreo", () => {
-  it("acepta un correo correcto", () => {
-    expect(validarCorreo("contacto@empresa.cl")).toBe("");
+  it("acepta solo los dominios que exige el caso: duoc.cl, profesor.duoc.cl y gmail.com", () => {
+    expect(validarCorreo("acarrasco@duoc.cl")).toBe("");
+    expect(validarCorreo("rchacon@profesor.duoc.cl")).toBe("");
+    expect(validarCorreo("angela.carrasco@gmail.com")).toBe("");
   });
 
+  it("rechaza vacio", () => {
+    expect(validarCorreo("")).toMatch(/ingrese el correo/i);
+  });
+
+  // Un solo mensaje para cualquier correo invalido, sin importar la regla que falle
   it.each([
-    ["", /ingrese/i],
-    ["a".repeat(100) + "@x.cl", /100/],
-    ["con espacio@x.cl", /espacios/i],
-    ["sinarroba.cl", /un solo arroba/i],
-    ["@empresa.cl", /falta el nombre/i],
-    [".ana@empresa.cl", /punto/i],
-    ["a..b@empresa.cl", /dos puntos/i],
-    ["a#b@empresa.cl", /solo letras/i],
-    ["ana@", /falta el dominio/i],
-    ["ana@-empresa.cl", /guion/i],
-    ["ana@empresa", /no es valido/i]
-  ])("rechaza %j", (valor, mensaje) => {
-    expect(validarCorreo(valor)).toMatch(mensaje);
+    "a".repeat(100) + "@gmail.com",
+    "con espacio@gmail.com",
+    "sinarroba.cl",
+    "@gmail.com",
+    "a@gmail.com",
+    "a#b@gmail.com",
+    "ana@",
+    "contacto@empresa.cl",
+    "angela.carrasco@outlook.com",
+    "ana@gmail.co",
+    "ana@duoc.com"
+  ])("rechaza %j con un mensaje unico", (valor) => {
+    expect(validarCorreo(valor)).toMatch(/duoc\.cl.*gmail\.com/i);
+  });
+});
+
+describe("validarCorreoEmpresa", () => {
+  it("acepta correos de contacto comercial comunes, sin restringir a duoc.cl/gmail.com", () => {
+    expect(validarCorreoEmpresa("contacto@empresa.cl")).toBe("");
+    expect(validarCorreoEmpresa("contacto@nueva.cl")).toBe("");
+    expect(validarCorreoEmpresa("ventas@ferreteria-sur.com")).toBe("");
+  });
+
+  it("rechaza vacio y formatos invalidos", () => {
+    expect(validarCorreoEmpresa("")).toMatch(/ingrese el correo/i);
+    expect(validarCorreoEmpresa("sinarroba.cl")).not.toBe("");
+    expect(validarCorreoEmpresa("a@gmail.co")).not.toBe("");
+  });
+});
+
+describe("validarNombrePersona", () => {
+  it("acepta un nombre valido", () => {
+    expect(validarNombrePersona("Angela")).toBe("");
+    expect(validarNombrePersona("Maria Jose")).toBe("");
+  });
+
+  it("rechaza vacio, muy largo, simbolos y palabras muy cortas", () => {
+    expect(validarNombrePersona("")).toMatch(/ingrese su nombre/i);
+    expect(validarNombrePersona("a".repeat(51))).toMatch(/50 caracteres/i);
+    expect(validarNombrePersona("Angela2")).toMatch(/solo letras/i);
+    expect(validarNombrePersona("Angela A")).toMatch(/al menos 2 letras/i);
+  });
+});
+
+describe("validarApellidos", () => {
+  it("acepta dos apellidos", () => {
+    expect(validarApellidos("Carrasco Soto")).toBe("");
+  });
+
+  it("rechaza vacio, muy largo, un solo apellido, simbolos y palabras muy cortas", () => {
+    expect(validarApellidos("")).toMatch(/ingrese sus apellidos/i);
+    expect(validarApellidos("a".repeat(101))).toMatch(/100 caracteres/i);
+    expect(validarApellidos("Carrasco")).toMatch(/al menos dos apellidos/i);
+    expect(validarApellidos("Carrasco2 Soto")).toMatch(/solo letras/i);
+    expect(validarApellidos("Carrasco A")).toMatch(/al menos 2 letras/i);
   });
 });
 
@@ -75,8 +127,8 @@ describe("validarTelefono", () => {
 
   it("rechaza vacio o formato incorrecto", () => {
     expect(validarTelefono("+56 ")).toMatch(/ingrese/i);
-    expect(validarTelefono("+56 812345678")).toMatch(/9 digitos/i);
-    expect(validarTelefono("+56 91234")).toMatch(/9 digitos/i);
+    expect(validarTelefono("+56 812345678")).toMatch(/9 dígitos/i);
+    expect(validarTelefono("+56 91234")).toMatch(/9 dígitos/i);
   });
 });
 
@@ -97,7 +149,12 @@ describe("validarSeleccion, validarDias y validarDireccion", () => {
   it("direccion", () => {
     expect(validarDireccion("")).not.toBe("");
     expect(validarDireccion("a".repeat(301))).toMatch(/300/);
-    expect(validarDireccion("Av. Siempre Viva 742")).toBe("");
+    expect(validarDireccion("Siempre")).not.toBe("");
+    expect(validarDireccion("Siempre Viva")).not.toBe("");
+    expect(validarDireccion("S 742")).not.toBe("");
+    expect(validarDireccion("Siempre 123a")).not.toBe("");
+    expect(validarDireccion("Siempre Viva 742")).toBe("");
+    expect(validarDireccion("Los Aromos #1234")).toBe("");
   });
 });
 
@@ -109,9 +166,9 @@ describe("validarClaveNueva y validarRepetirClave", () => {
   it.each([
     ["", /ingrese/i],
     ["Cl1", /entre 8 y 10/i],
-    ["clave12345", /mayuscula/i],
-    ["CLAVE12345", /minuscula/i],
-    ["ClaveClave", /numero/i]
+    ["clave12345", /mayúscula/i],
+    ["CLAVE12345", /minúscula/i],
+    ["ClaveClave", /número/i]
   ])("rechaza %j", (valor, mensaje) => {
     expect(validarClaveNueva(valor)).toMatch(mensaje);
   });

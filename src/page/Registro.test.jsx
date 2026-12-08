@@ -19,7 +19,7 @@ const boton = () => screen.getByRole("button", { name: /enviar solicitud/i });
 // Completa todos los campos con datos validos; el RUT se puede cambiar
 async function llenarFormulario(user, rut = "1000005K") {
   await user.type(screen.getByLabelText(/^rut$/i), rut);
-  await user.type(screen.getByLabelText(/nombre o razon social/i), "Nueva SpA");
+  await user.type(screen.getByLabelText(/nombre o raz[oó]n social/i), "Nueva SpA");
   await user.type(screen.getByLabelText(/^correo$/i), "contacto@nueva.cl");
   await user.type(screen.getByLabelText(/^telefono$/i), "912345678");
   await screen.findByRole("option", { name: "Herramientas" });
@@ -28,8 +28,8 @@ async function llenarFormulario(user, rut = "1000005K") {
   await user.selectOptions(screen.getByLabelText(/^region$/i), "Region de Atacama");
   await user.selectOptions(screen.getByLabelText(/^comuna$/i), "Copiapo");
   await user.type(screen.getByLabelText(/^direccion$/i), "Calle Larga 123");
-  await user.type(screen.getByLabelText(/^contrasena$/i), "Clave1234");
-  await user.type(screen.getByLabelText(/repetir contrasena/i), "Clave1234");
+  await user.type(screen.getByLabelText(/^contrase[nñ]a$/i), "Clave1234");
+  await user.type(screen.getByLabelText(/repetir contrase[nñ]a/i), "Clave1234");
 }
 
 describe("Registro", () => {
@@ -84,22 +84,22 @@ describe("Registro", () => {
   it("indica la fuerza de la contrasena mientras se escribe", async () => {
     const user = userEvent.setup();
     render(<Registro />);
-    const clave = screen.getByLabelText(/^contrasena$/i);
+    const clave = screen.getByLabelText(/^contrase[nñ]a$/i);
 
     await user.type(clave, "abc");
-    expect(screen.getByText(/contrasena debil/i)).toBeInTheDocument();
+    expect(screen.getByText(/contrase[nñ]a debil/i)).toBeInTheDocument();
 
     await user.clear(clave);
     await user.type(clave, "Clave1234");
-    expect(screen.getByText(/contrasena fuerte/i)).toBeInTheDocument();
+    expect(screen.getByText(/contrase[nñ]a fuerte/i)).toBeInTheDocument();
   });
 
   it("avisa cuando las contrasenas no coinciden", async () => {
     const user = userEvent.setup();
     render(<Registro />);
 
-    await user.type(screen.getByLabelText(/^contrasena$/i), "Clave1234");
-    await user.type(screen.getByLabelText(/repetir contrasena/i), "Otra1234");
+    await user.type(screen.getByLabelText(/^contrase[nñ]a$/i), "Clave1234");
+    await user.type(screen.getByLabelText(/repetir contrase[nñ]a/i), "Otra1234");
 
     expect(screen.getByText(/no coinciden/i)).toBeInTheDocument();
   });

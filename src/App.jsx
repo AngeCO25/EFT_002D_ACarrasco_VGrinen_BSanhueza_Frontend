@@ -3,15 +3,23 @@ import "./App.css";
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./componente/Header";
+import Footer from "./componente/Footer";
 import ProveedorSesion from "./componente/ProveedorSesion";
 import RutaProtegida from "./componente/RutaProtegida";
 import Catalogo from "./page/Catalogo";
 import DetalleProducto from "./page/DetalleProducto";
 import Carrito from "./page/Carrito";
+import Checkout from "./page/Checkout";
+import Confirmacion from "./page/Confirmacion";
 import Registro from "./page/Registro";
+import RegistroCliente from "./page/RegistroCliente";
 import Login from "./page/Login";
 import Administracion from "./page/Administracion";
+import Nosotros from "./page/Nosotros";
+import Contacto from "./page/Contacto";
+import Blog from "./page/Blog";
 import { agregarAlCarrito, leerCarrito } from "./datos/api";
+import { agregarAlCarritoLocal, leerCarritoLocal } from "./datos/carritoLocal";
 import { useSesion } from "./datos/sesionContext";
 
 function Aplicacion() {
@@ -20,7 +28,7 @@ function Aplicacion() {
 
   useEffect(() => {
     if (!usuario) {
-      setTotal(0);
+      setTotal(leerCarritoLocal().cantidadTotal);
       return undefined;
     }
     let activo = true;
@@ -33,14 +41,15 @@ function Aplicacion() {
   }, [usuario]);
 
   const agregar = useCallback(
-    async (codigo) => {
+    async (producto) => {
+      // Sin cuenta: el carrito vive en este navegador (localStorage)
       if (!usuario) {
-        const sinSesion = new Error("Inicie sesion para agregar productos al carrito.");
-        sinSesion.status = 401;
-        throw sinSesion;
+        const carrito = agregarAlCarritoLocal(producto);
+        setTotal(carrito.cantidadTotal);
+        return;
       }
       try {
-        const carrito = await agregarAlCarrito(codigo);
+        const carrito = await agregarAlCarrito(producto.codigo);
         setTotal(carrito.cantidadTotal);
       } catch (e) {
         if (e.status === 401) expirarSesion();
@@ -51,18 +60,32 @@ function Aplicacion() {
   );
 
   return (
-    <>
+    <div className="d-flex flex-column min-vh-100">
       <Header totalCarrito={total} />
+      <div className="flex-grow-1">
       <Routes>
         <Route path="/" element={<Catalogo alAgregar={agregar} />} />
         <Route path="/producto/:codigo" element={<DetalleProducto alAgregar={agregar} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
+        <Route path="/registro-cliente" element={<RegistroCliente />} />
+        <Route path="/nosotros" element={<Nosotros />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/carrito" element={<Carrito alCambiar={setTotal} />} />
         <Route
-          path="/carrito"
+          path="/checkout"
           element={
             <RutaProtegida>
-              <Carrito alCambiar={setTotal} />
+              <Checkout alCambiar={setTotal} />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/confirmacion"
+          element={
+            <RutaProtegida>
+              <Confirmacion />
             </RutaProtegida>
           }
         />
@@ -75,7 +98,9 @@ function Aplicacion() {
           }
         />
       </Routes>
-    </>
+      </div>
+      <Footer />
+    </div>
   );
 }
 

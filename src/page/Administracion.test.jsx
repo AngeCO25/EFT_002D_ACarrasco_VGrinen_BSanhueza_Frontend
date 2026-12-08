@@ -63,7 +63,7 @@ describe("Administracion", () => {
     expect(screen.getByRole("button", { name: "Guardar" })).toBeDisabled();
 
     await user.type(screen.getByLabelText("Nombre"), "Clavos 2 pulgadas");
-    await user.selectOptions(screen.getByLabelText("Categoria"), "CAT005");
+    await user.selectOptions(screen.getByLabelText("Categoría"), "CAT005");
     await user.type(screen.getByLabelText("Precio"), "1500");
     await user.type(screen.getByLabelText("Stock"), "10");
     await user.type(screen.getByLabelText("RUT del proveedor"), "705678901");
@@ -89,7 +89,7 @@ describe("Administracion", () => {
     await user.click(await screen.findByRole("button", { name: "Editar Cemento Portland 25 kg" }));
 
     expect(screen.getByLabelText("Nombre")).toHaveValue("Cemento Portland 25 kg");
-    expect(screen.getByLabelText("Categoria")).toHaveValue("CAT001");
+    expect(screen.getByLabelText("Categoría")).toHaveValue("CAT001");
 
     await user.clear(screen.getByLabelText("Precio"));
     await user.type(screen.getByLabelText("Precio"), "7000");
@@ -114,7 +114,7 @@ describe("Administracion", () => {
     render(<Administracion />);
     await user.click(await screen.findByRole("button", { name: /nuevo producto/i }));
     await user.type(screen.getByLabelText("Nombre"), "Clavos");
-    await user.selectOptions(screen.getByLabelText("Categoria"), "CAT005");
+    await user.selectOptions(screen.getByLabelText("Categoría"), "CAT005");
     await user.type(screen.getByLabelText("Precio"), "1500");
     await user.type(screen.getByLabelText("Stock"), "10");
     await user.type(screen.getByLabelText("RUT del proveedor"), "705678901");

@@ -24,7 +24,7 @@ const boton = () => screen.getByRole("button", { name: /ingresar/i });
 
 async function llenar(user, correo = "admin@comprasegura.cl", clave = "Admin2026duoc") {
   await user.type(screen.getByLabelText(/correo/i), correo);
-  await user.type(screen.getByLabelText(/contrasena/i), clave);
+  await user.type(screen.getByLabelText(/contrase[nñ]a/i), clave);
 }
 
 describe("Login", () => {

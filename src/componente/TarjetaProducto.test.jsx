@@ -37,14 +37,14 @@ describe("TarjetaProducto", () => {
     expect(screen.getByText(formatearPrecio(6490))).toBeInTheDocument();
   });
 
-  it("llama a alAgregar con el codigo del producto", async () => {
+  it("llama a alAgregar con el producto completo", async () => {
     const user = userEvent.setup();
     const alAgregar = vi.fn();
 
     montar(alAgregar);
     await user.click(screen.getByRole("button", { name: /agregar al carrito/i }));
 
-    expect(alAgregar).toHaveBeenCalledWith("P001");
+    expect(alAgregar).toHaveBeenCalledWith(producto);
   });
 
   it("enlaza al detalle del producto", () => {

@@ -11,7 +11,7 @@ function validar(v) {
   if (nombre === "") errores.nombre = "Ingrese el nombre.";
   else if (nombre.length < 2 || nombre.length > 150) errores.nombre = "Debe tener entre 2 y 150 caracteres.";
 
-  if (v.categoria === "") errores.categoria = "Seleccione una categoria.";
+  if (v.categoria === "") errores.categoria = "Seleccione una categoría.";
 
   const precio = Number(v.precio);
   if (v.precio === "") errores.precio = "Ingrese el precio.";
@@ -106,9 +106,9 @@ export default function ModalProducto({ producto, categorias, proveedores = [], 
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="producto-categoria">
-            <Form.Label>Categoria</Form.Label>
+            <Form.Label>Categoría</Form.Label>
             <Form.Select {...control("categoria")}>
-              <option value="">Seleccione una categoria</option>
+              <option value="">Seleccione una categoría</option>
               {categorias.map((cat) => (
                 <option key={cat.codigo} value={cat.codigo}>{cat.nombre}</option>
               ))}

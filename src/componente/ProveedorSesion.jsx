@@ -3,7 +3,7 @@ import { SesionContext } from "../datos/sesionContext";
 import { login, cerrarSesion, getUsuario, usuarioActual } from "../datos/api";
 import { normalizarUsuario } from "../datos/sesion";
 
-// Guarda quien inicio sesion y lo restaura al recargar la pagina a partir del usuario guardado en localStorage
+// Guarda quién inició sesión y lo restaura al recargar la página a partir del usuario guardado en localStorage
 export default function ProveedorSesion({ children }) {
   const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -17,8 +17,8 @@ export default function ProveedorSesion({ children }) {
       return undefined;
     }
 
-    // Valida la sesion con el backend (GET /api/auth/me). Si responde 401 api.js ya borro al usuario.
-    // Ante un fallo de red (503, gateway caido) se confia en lo guardado para no sacar al usuario por error.
+    // Valida la sesión con el backend (GET /api/auth/me). Si responde 401 api.js ya borró al usuario.
+    // Ante un fallo de red (503, gateway caído) se confía en lo guardado para no sacar al usuario por error.
     usuarioActual()
       .then((datos) => activo && setUsuario(normalizarUsuario(datos)))
       .catch((error) => {

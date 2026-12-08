@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Container, Card, Form, Button, Alert } from "react-bootstrap";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useSesion } from "../datos/sesionContext";
 
 export default function Login() {
@@ -12,7 +12,7 @@ export default function Login() {
   const navegar = useNavigate();
   const ubicacion = useLocation();
 
-  // Despues de entrar se vuelve a la pagina que se queria ver (o al catalogo)
+  // Después de entrar se vuelve a la página que se quería ver (o al catálogo)
   const destino = ubicacion.state?.desde ?? "/";
 
   if (usuario) return <Navigate to={destino} replace />;
@@ -34,7 +34,7 @@ export default function Login() {
   return (
     <Container className="text-start" style={{ maxWidth: 480 }}>
       <Card className="mb-4">
-        <Card.Header as="h1" className="h5">Iniciar sesion</Card.Header>
+        <Card.Header as="h1" className="h5">Iniciar sesión</Card.Header>
         <Card.Body>
           {error && <Alert variant="danger">{error}</Alert>}
 
@@ -50,7 +50,7 @@ export default function Login() {
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="clave">
-              <Form.Label>Contrasena</Form.Label>
+              <Form.Label>Contraseña</Form.Label>
               <Form.Control
                 type="password"
                 autoComplete="current-password"
@@ -68,6 +68,10 @@ export default function Login() {
               {enviando ? "Ingresando..." : "Ingresar"}
             </Button>
           </Form>
+
+          <p className="text-muted mt-3 mb-0 text-center">
+            ¿No tienes cuenta? <Link to="/registro-cliente">Regístrate como cliente</Link>
+          </p>
         </Card.Body>
       </Card>
     </Container>

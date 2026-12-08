@@ -8,6 +8,8 @@
   --tinta: #131312;
   --tinta-media: #5C5C60;
   --tinta-tenue: #86868A;
+  --madera: #82461A;
+  --madera-suave: #F7EFE7;
 }
 
 body {
@@ -50,6 +52,12 @@ h1, h2, h3 {
 
 .navbar-cs {
   background-color: var(--rojo) !important;
+}
+
+.navbar-cs .navbar-brand {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .form-select:focus,

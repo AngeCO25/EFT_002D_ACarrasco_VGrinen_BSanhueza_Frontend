@@ -53,7 +53,7 @@ describe("RutaProtegida", () => {
     montar({ usuario: proveedor, cargando: false }, true);
 
     expect(screen.queryByText("contenido privado")).not.toBeInTheDocument();
-    expect(screen.getByText("No tiene permiso para ver esta pagina.")).toBeInTheDocument();
+    expect(screen.getByText("No tiene permiso para ver esta página.")).toBeInTheDocument();
   });
 
   it("bloquea a un analista en una ruta solo para administrador", () => {
