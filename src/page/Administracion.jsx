@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { Container, Table, Button, Alert, Modal, Spinner } from "react-bootstrap";
+import { Container, Table, Button, Alert, Modal, Spinner, Tabs, Tab } from "react-bootstrap";
 import ModalProducto from "../componente/ModalProducto";
+import PanelUsuarios from "../componente/PanelUsuarios";
+import PanelReporteVentas from "../componente/PanelReporteVentas";
+import PanelDevoluciones from "../componente/PanelDevoluciones";
 import {
   listarCategorias,
   listarProductos,
@@ -91,6 +94,8 @@ export default function Administracion() {
     <Container>
       <h1 className="h3 mb-3">Administración</h1>
 
+      <Tabs defaultActiveKey="productos" className="mb-3">
+        <Tab eventKey="productos" title="Productos">
       <div className="d-flex justify-content-end align-items-center mb-3">
         <Button variant="warning" onClick={() => setEdicion({ producto: null })}>
           Nuevo producto
@@ -180,6 +185,20 @@ export default function Administracion() {
           <Button variant="danger" onClick={confirmarEliminar}>Eliminar</Button>
         </Modal.Footer>
       </Modal>
+        </Tab>
+
+        <Tab eventKey="usuarios" title="Usuarios del sistema">
+          <PanelUsuarios />
+        </Tab>
+
+        <Tab eventKey="reporte" title="Reporte de ventas">
+          <PanelReporteVentas />
+        </Tab>
+
+        <Tab eventKey="devoluciones" title="Devoluciones">
+          <PanelDevoluciones />
+        </Tab>
+      </Tabs>
     </Container>
   );
 }

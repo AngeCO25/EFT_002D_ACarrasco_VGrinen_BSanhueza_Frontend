@@ -86,3 +86,31 @@ export const listarCuentas = (estado = "") =>
   pedir("/admin/cuentas" + (estado ? `?estado=${estado}` : ""));
 export const aprobarCuenta = (id) => pedir(`/admin/cuentas/${id}/aprobar`, { metodo: "PUT" });
 export const rechazarCuenta = (id) => pedir(`/admin/cuentas/${id}/rechazar`, { metodo: "PUT" });
+
+// CRUD de usuarios del sistema (ADMIN y CLIENTE). El gateway traduce /panel/usuarios
+// a la ruta real /admin/usuarios del backend.
+export const listarUsuariosSistema = (rol = "") =>
+  pedir("/panel/usuarios" + (rol ? `?rol=${rol}` : ""));
+export const crearUsuarioSistema = (datos) => pedir("/panel/usuarios", { metodo: "POST", cuerpo: datos });
+export const actualizarUsuarioSistema = (id, datos) =>
+  pedir(`/panel/usuarios/${id}`, { metodo: "PUT", cuerpo: datos });
+export const eliminarUsuarioSistema = (id) => pedir(`/panel/usuarios/${id}`, { metodo: "DELETE" });
+
+// Reporte de ventas. El gateway traduce /informes/ventas a /reportes/ventas.
+export const generarReporteVentas = (desde = "", hasta = "") => {
+  const params = new URLSearchParams();
+  if (desde) params.set("desde", desde);
+  if (hasta) params.set("hasta", hasta);
+  const query = params.toString();
+  return pedir("/informes/ventas" + (query ? `?${query}` : ""));
+};
+
+// Devoluciones de producto. El gateway traduce /soporte/devoluciones a /devoluciones.
+export const listarDevoluciones = (estado = "") =>
+  pedir("/soporte/devoluciones" + (estado ? `?estado=${estado}` : ""));
+export const solicitarDevolucion = (datos) =>
+  pedir("/soporte/devoluciones", { metodo: "POST", cuerpo: datos });
+export const aprobarDevolucion = (id) => pedir(`/soporte/devoluciones/${id}/aprobar`, { metodo: "PUT" });
+export const rechazarDevolucion = (id) => pedir(`/soporte/devoluciones/${id}/rechazar`, { metodo: "PUT" });
+export const cancelarDevolucion = (id) => pedir(`/soporte/devoluciones/${id}`, { metodo: "DELETE" });
+
