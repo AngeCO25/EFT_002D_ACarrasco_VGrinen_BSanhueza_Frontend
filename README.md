@@ -19,6 +19,3 @@ Equipo: Angela Carrasco, Benjamín Sanhueza, Vicente Grinen.
   - Reporte de ventas
   - Devoluciones (aprobar / rechazar)
 - Mis Pedidos (cliente): historial de compras y solicitud de devolución
-
-## Cómo ejecutar
-1. Instalar dependencias:
