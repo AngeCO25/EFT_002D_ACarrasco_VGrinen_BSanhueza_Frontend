@@ -15,6 +15,7 @@ import Registro from "./page/Registro";
 import RegistroCliente from "./page/RegistroCliente";
 import Login from "./page/Login";
 import Administracion from "./page/Administracion";
+import MisPedidos from "./page/MisPedidos";
 import Nosotros from "./page/Nosotros";
 import Contacto from "./page/Contacto";
 import Blog from "./page/Blog";
@@ -94,6 +95,14 @@ function Aplicacion() {
           element={
             <RutaProtegida soloAdmin>
               <Administracion />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/mis-pedidos"
+          element={
+            <RutaProtegida>
+              <MisPedidos />
             </RutaProtegida>
           }
         />

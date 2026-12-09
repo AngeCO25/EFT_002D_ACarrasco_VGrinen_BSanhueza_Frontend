@@ -27,6 +27,9 @@ export default function Header({ totalCarrito }) {
               <Nav.Link as={Link} to="/administracion">Administración</Nav.Link>
             )}
             {!usuario && <Nav.Link as={Link} to="/registro-cliente">Crear cuenta</Nav.Link>}
+            {usuario && !esAdmin(usuario) && (
+              <Nav.Link as={Link} to="/mis-pedidos">Mis pedidos</Nav.Link>
+            )}
             <Nav.Link as={Link} to="/carrito">
               Carrito <Badge bg="light" text="dark">{totalCarrito}</Badge>
             </Nav.Link>
